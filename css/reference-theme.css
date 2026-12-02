@@ -7091,27 +7091,84 @@ a:focus-visible {
   }
 }
 
-/* Keep isolated action pills steady on hover; only tint their surface. */
+/* Keep action pills visually stable when the navbar or a pill is hovered. */
 #navbar .btn-scan-nav,
+#navbar .btn-scan-nav:hover,
+#navbar .nav-container:hover .btn-scan-nav,
+#navbar .nav-container:focus-within .btn-scan-nav,
 #navbar .btn-avatar,
+#navbar .btn-avatar:hover,
+#navbar .nav-container:hover .btn-avatar,
+#navbar .nav-container:focus-within .btn-avatar,
 #navbar .btn-search-nav,
-#navbar .btn-hamburger {
+#navbar .btn-search-nav:hover,
+#navbar .nav-container:hover .btn-search-nav,
+#navbar .nav-container:focus-within .btn-search-nav,
+#navbar .btn-hamburger,
+#navbar .btn-hamburger:hover,
+#navbar .nav-container:hover .btn-hamburger,
+#navbar .nav-container:focus-within .btn-hamburger {
   transform: none !important;
-  transition: color .16s ease, background-color .16s ease, border-color .16s ease !important;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
 }
 
-#navbar .btn-scan-nav:hover {
+#navbar .btn-scan-nav,
+#navbar .btn-scan-nav:hover,
+#navbar .nav-container:hover .btn-scan-nav,
+#navbar .nav-container:focus-within .btn-scan-nav {
   color: #fffaf0 !important;
-  background: #9f4b30 !important;
-  border-color: rgba(255, 250, 240, .42) !important;
-  transform: none !important;
+  background: #b65c3a !important;
+  border-color: rgba(255, 250, 240, .3) !important;
+}
+
+#navbar .btn-scan-nav:hover,
+#navbar .nav-container:hover .btn-scan-nav:hover,
+#navbar .nav-container:focus-within .btn-scan-nav:hover {
+  background: #bd6545 !important;
+  border-color: rgba(255, 250, 240, .48) !important;
+}
+
+#navbar .btn-avatar,
+#navbar .btn-avatar:hover,
+#navbar .nav-container:hover .btn-avatar,
+#navbar .nav-container:focus-within .btn-avatar,
+#navbar .btn-search-nav,
+#navbar .btn-search-nav:hover,
+#navbar .nav-container:hover .btn-search-nav,
+#navbar .nav-container:focus-within .btn-search-nav,
+#navbar .btn-hamburger,
+#navbar .btn-hamburger:hover,
+#navbar .nav-container:hover .btn-hamburger,
+#navbar .nav-container:focus-within .btn-hamburger {
+  color: #f4efe3 !important;
+  background: rgba(31, 21, 12, .9) !important;
+  border-color: rgba(225, 220, 201, .26) !important;
 }
 
 #navbar .btn-avatar:hover,
+#navbar .nav-container:hover .btn-avatar:hover,
+#navbar .nav-container:focus-within .btn-avatar:hover,
 #navbar .btn-search-nav:hover,
-#navbar .btn-hamburger:hover {
-  color: #f4efe3 !important;
-  background: rgba(225, 220, 201, .16) !important;
-  border-color: rgba(225, 220, 201, .48) !important;
-  transform: none !important;
+#navbar .nav-container:hover .btn-search-nav:hover,
+#navbar .nav-container:focus-within .btn-search-nav:hover,
+#navbar .btn-hamburger:hover,
+#navbar .nav-container:hover .btn-hamburger:hover,
+#navbar .nav-container:focus-within .btn-hamburger:hover {
+  background: rgba(31, 21, 12, .82) !important;
+  border-color: rgba(225, 220, 201, .4) !important;
+}
+
+#navbar .btn-scan-nav:focus-visible,
+#navbar .btn-avatar:focus-visible,
+#navbar .btn-search-nav:focus-visible,
+#navbar .btn-hamburger:focus-visible {
+  outline: 2px solid #d7aa72 !important;
+  outline-offset: 3px !important;
+}
+
+#navbar .nav-search-wrap.is-open .btn-search-nav,
+#navbar .nav-search-wrap.is-open .btn-search-nav:hover {
+  color: #2d0000 !important;
+  background: #eeead7 !important;
+  border-color: #eeead7 !important;
 }
