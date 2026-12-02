@@ -6130,3 +6130,176 @@ a:focus-visible {
     padding-top: 88px !important;
   }
 }
+
+/* ============================================================
+   SPECIFIC PAGE LAYOUTS: SCAN, CHEF CHAT, JELAJAHI & BUTTONS
+   ============================================================ */
+/* 1. Tambah Bahan Dapur (#page-scan) */
+#page-scan .scan-header {
+  max-width: 720px;
+  margin-inline: auto !important;
+  padding: 24px 24px 16px !important;
+  text-align: center !important;
+}
+#page-scan .scan-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr) !important;
+  gap: 28px !important;
+  width: 100%;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  padding: 16px 24px 72px !important;
+  align-items: start !important;
+}
+#page-scan .quick-add-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+#page-scan .quick-add-chips .chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 36px;
+  padding: 7px 14px !important;
+  border: 1px solid rgba(31, 21, 12, 0.14) !important;
+  border-radius: 999px !important;
+  background: #faf7ef !important;
+  color: #412d15 !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+#page-scan .quick-add-chips .chip:hover {
+  border-color: #8e452f !important;
+  background: #fffefa !important;
+  color: #8e452f !important;
+  transform: translateY(-1px);
+}
+#page-scan .ip-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 18px 16px !important;
+}
+#page-scan .ip-actions .btn-primary,
+#page-scan .ip-actions .btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  border-radius: 12px !important;
+  text-align: center !important;
+}
+#page-scan .ip-actions .btn-primary {
+  min-height: 46px !important;
+  background: #412d15 !important;
+  color: #fffefa !important;
+  border: 1px solid #412d15 !important;
+}
+#page-scan .ip-actions .btn-primary:disabled {
+  opacity: 0.46 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#page-scan .ip-actions .btn-secondary {
+  min-height: 44px !important;
+  padding: 10px 18px !important;
+  border: 1.5px solid rgba(65, 45, 21, 0.28) !important;
+  background: transparent !important;
+  color: #412d15 !important;
+  font-weight: 600 !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+#page-scan .ip-actions .btn-secondary:hover {
+  background: rgba(65, 45, 21, 0.06) !important;
+  border-color: #412d15 !important;
+  color: #1f150c !important;
+  transform: translateY(-1px);
+}
+@media (max-width: 900px) {
+  #page-scan .scan-layout {
+    grid-template-columns: 1fr !important;
+    padding: 12px 16px 56px !important;
+  }
+}
+
+/* 2. Chef Resepin Chat (#page-chef) */
+#page-chef .chef-page {
+  min-height: 100vh !important;
+  height: auto !important;
+  padding: 88px 24px 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+#page-chef .chef-header {
+  width: 100%;
+  max-width: 820px !important;
+  margin: 0 auto !important;
+  padding: 16px 22px !important;
+  border: 1px solid rgba(31, 21, 12, 0.12) !important;
+  border-radius: 18px 18px 0 0 !important;
+  background: #faf7ef !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+}
+#page-chef .chef-header .back-btn {
+  margin-bottom: 0 !important;
+}
+#page-chef .chat-container {
+  width: 100% !important;
+  max-width: 820px !important;
+  min-height: calc(100vh - 200px) !important;
+  margin: 0 auto !important;
+  padding: 0 22px 16px !important;
+  border: 1px solid rgba(31, 21, 12, 0.12);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+  background: #fffefa;
+  box-shadow: 0 10px 28px rgba(31, 21, 12, 0.06);
+}
+@media (max-width: 640px) {
+  #page-chef .chef-page {
+    padding: 80px 12px 16px !important;
+  }
+  #page-chef .chef-header {
+    padding: 14px 16px !important;
+  }
+  #page-chef .chat-container {
+    min-height: calc(100vh - 180px) !important;
+    padding: 0 14px 12px !important;
+  }
+}
+
+/* 3. Jelajahi Resep (#page-jelajahi) */
+#page-jelajahi .jelajahi-header {
+  max-width: 720px;
+  margin-inline: auto !important;
+  padding: 24px 24px 18px !important;
+  text-align: center !important;
+}
+#page-jelajahi .quick-recipes-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+#page-jelajahi .quick-recipe-row,
+#page-jelajahi .quick-recipes-list > * {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+@media (max-width: 960px) {
+  #page-jelajahi .quick-recipes-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  #page-jelajahi .quick-recipes-list {
+    grid-template-columns: 1fr !important;
+  }
+}
