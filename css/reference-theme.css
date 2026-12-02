@@ -6369,7 +6369,7 @@ a:focus-visible {
   overflow: visible;
   border: 1px solid rgba(225, 220, 201, .22);
   border-radius: 999px !important;
-  background: rgba(31, 21, 12, .86) !important;
+  background: rgba(31, 21, 12, .97) !important;
   box-shadow: 0 12px 34px rgba(20, 13, 7, .22), inset 0 1px 0 rgba(255, 255, 255, .11) !important;
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
@@ -6414,15 +6414,27 @@ a:focus-visible {
 }
 
 #navbar .nav-logo .logo-icon svg { width: 23px; height: 23px; }
-#navbar .nav-brand-copy { display: grid; gap: 1px; min-width: 0; }
+#navbar .nav-brand-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  background: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: initial !important;
+}
 #navbar .nav-brand-copy strong {
-  color: #f4efe3;
+  color: #fffaf0 !important;
+  -webkit-text-fill-color: #fffaf0 !important;
+  background: none !important;
   font: 600 .96rem/1 var(--font-display, Georgia, serif);
   letter-spacing: -.025em;
 }
 #navbar .nav-brand-copy small {
-  color: rgba(225, 220, 201, .62);
-  font-size: .52rem;
+  color: rgba(244, 239, 227, .8) !important;
+  -webkit-text-fill-color: rgba(244, 239, 227, .8) !important;
+  background: none !important;
+  font-size: .58rem;
   font-weight: 700;
   letter-spacing: .1em;
   line-height: 1.2;
