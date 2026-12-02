@@ -1451,10 +1451,15 @@ function renderJelajahiGrid() {
     const quickCount = document.getElementById('quickRecipesCount');
     if (quickCount) quickCount.textContent = `Menampilkan ${Math.min(4, quickRecipes.length)} dari ${quickRecipes.length} resep`;
     quickList.innerHTML = quickRecipes.length
-      ? quickRecipes.slice(0, 4).map(recipe => `<button class="qr-item [display:flex] [align-items:center] [gap:16px] [padding:14px_20px] [background:var(--bg-card)] [border:1px_solid_var(--border)] [border-radius:var(--radius)] [cursor:pointer] [transition:var(--transition)] [width:100%] [text-align:left] [font:inherit] [color:var(--text-primary)] [min-height:82px] [overflow:visible] hover:[border-color:var(--primary)] hover:[background:var(--bg-surface)]" type="button" onclick="openRecipeByIndex(${RECIPES_DB.indexOf(recipe)})">
-          ${recipeImageHTML(recipe, 'qr-photo')}
-          <span class="qr-info [flex:1] [min-width:0]"><span class="qr-name [display:block] [font-weight:600] [margin-bottom:4px] [overflow-wrap:anywhere]">${recipe.title}</span><span class="qr-meta [font-size:0.8rem] [color:var(--text-muted)]">${recipe.difficulty} · ${recipe.ingredients.length} bahan</span></span>
-          <span class="qr-time [padding:4px_10px] [background:rgba(120,132,102,0.1)] [border:1px_solid_rgba(120,132,102,0.3)] [border-radius:999px] [font-size:0.8rem] [font-weight:700] [color:var(--secondary)] [flex:0_0_auto] [white-space:nowrap]">${recipe.time}</span>
+      ? quickRecipes.slice(0, 4).map(recipe => `<button class="qr-item" type="button" onclick="openRecipeByIndex(${RECIPES_DB.indexOf(recipe)})">
+          <span class="qr-media">
+            ${recipeImageHTML(recipe, 'qr-photo')}
+            <span class="qr-time">${recipe.time}</span>
+          </span>
+          <span class="qr-info">
+            <span class="qr-name">${recipe.title}</span>
+            <span class="qr-meta">${recipe.difficulty} · ${recipe.ingredients.length} bahan</span>
+          </span>
         </button>`).join('')
       : '<p class="explore-empty [grid-column:1_/_-1] [padding:24px_0] [color:var(--text-muted)]">Belum ada resep singkat di katalog.</p>';
     bindRecipeImageFallbacks(quickList);

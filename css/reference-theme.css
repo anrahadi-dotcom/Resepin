@@ -6311,13 +6311,100 @@ a:focus-visible {
 }
 #page-jelajahi .quick-recipes-list {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 20px !important;
+  align-items: stretch !important;
 }
-#page-jelajahi .quick-recipe-row,
-#page-jelajahi .quick-recipes-list > * {
+#page-jelajahi .qr-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
   width: 100% !important;
   min-width: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(31, 21, 12, 0.11) !important;
+  border-radius: 18px !important;
+  background: #fffefa !important;
+  color: #1f150c !important;
+  text-align: left !important;
+  font: inherit !important;
+  cursor: pointer !important;
+  box-shadow: 0 8px 24px rgba(31, 21, 12, 0.06) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+#page-jelajahi .qr-item:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(142, 69, 47, 0.4) !important;
+  box-shadow: 0 14px 30px rgba(31, 21, 12, 0.1) !important;
+}
+#page-jelajahi .qr-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #efe9d9;
+  flex-shrink: 0;
+}
+#page-jelajahi .qr-photo,
+#page-jelajahi .qr-media img {
+  display: block !important;
+  width: 100% !important;
+  height: 180px !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+#page-jelajahi .qr-time {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(31, 21, 12, 0.82) !important;
+  color: #faf7ef !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  backdrop-filter: blur(8px);
+}
+#page-jelajahi .qr-info {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+  padding: 16px !important;
+  min-width: 0 !important;
+}
+#page-jelajahi .qr-name {
+  display: block !important;
+  margin: 0 !important;
+  color: #1f150c !important;
+  font: 700 1.02rem/1.3 var(--font-display) !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+#page-jelajahi .qr-meta {
+  display: block !important;
+  color: #5c4d3c !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+}
+@media (max-width: 1024px) {
+  #page-jelajahi .quick-recipes-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  #page-jelajahi .quick-recipes-list {
+    grid-template-columns: 1fr !important;
+  }
 }
 @media (max-width: 900px) {
   #navbar .btn-scan-nav {
