@@ -87,7 +87,7 @@
   </svg>
 
   <!-- ===== NAVBAR ===== -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Navigasi utama">
     <div class="nav-container" :class="{ 'menu-open': menuOpen }">
       <a class="nav-logo" href="#/" aria-label="Resepin, kembali ke Beranda" @click.prevent="go('home')">
         <div class="logo-icon">
@@ -103,6 +103,10 @@
             </defs>
           </svg>
         </div>
+        <span class="nav-brand-copy">
+          <strong>Resepin</strong>
+          <small>Masak dari sisa</small>
+        </span>
       </a>
 
       <div class="nav-links" id="navLinks">
@@ -111,10 +115,13 @@
         <a class="nav-link" data-page="chef" href="#/chef" @click.prevent="go('chef')">Chef Resepin</a>
         <a class="nav-link" data-page="jelajahi" href="#/jelajahi" @click.prevent="go('jelajahi')">Jelajahi</a>
         <a class="nav-link" data-page="tersimpan" href="#/tersimpan" @click.prevent="go('tersimpan')">Tersimpan</a>
+
+      </div>
+
+      <div class="nav-actions">
         <div class="nav-search-wrap" :class="{ 'is-open': navSearchOpen }">
-          <button class="nav-link nav-search-toggle" type="button" :aria-label="navSearchOpen ? 'Tutup pencarian resep' : 'Buka pencarian resep'" title="Cari resep" :aria-expanded="navSearchOpen" aria-controls="navIngredientSearch" @click.stop="toggleNavSearch">
+          <button class="nav-search-toggle btn-search-nav" type="button" :aria-label="navSearchOpen ? 'Tutup pencarian resep' : 'Buka pencarian resep'" :aria-expanded="navSearchOpen" aria-controls="navIngredientSearch" @click.stop="toggleNavSearch">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <span class="visually-hidden [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,0,0,0)] [white-space:nowrap] [border:0]">Cari resep</span>
           </button>
           <form class="nav-ingredient-search" id="navIngredientSearch" :aria-hidden="!navSearchOpen" :inert="!navSearchOpen" @submit.prevent="submitHeroSearch">
             <label class="visually-hidden [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,0,0,0)] [white-space:nowrap] [border:0]" for="heroIngredientSearch">Cari resep dari bahan</label>
@@ -165,14 +172,10 @@
             </div>
           </form>
         </div>
-      </div>
-
-      <div class="nav-actions">
-        <button class="btn-scan-nav" aria-label="Scan bahan" title="Scan bahan" @click="go('scan')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/><circle cx="12" cy="12" r="3.2"/></svg>
-          <span>Scan bahan</span>
+        <button class="btn-scan-nav" aria-label="Scan bahan" @click="go('scan')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="scan-frame" d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3"/><path class="scan-beam" d="M7 12h10"/><circle class="scan-target" cx="12" cy="12" r="3.2"/></svg>
         </button>
-        <button class="btn-avatar" aria-label="Pengaturan" title="Pengaturan" @click="go('profil')">
+        <button class="btn-avatar" aria-label="Pengaturan akun" @click="go('profil')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
         <button class="btn-hamburger" id="hamburgerBtn" type="button" :aria-label="menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'" aria-controls="navLinks" :aria-expanded="menuOpen" @click="toggleMenu">
