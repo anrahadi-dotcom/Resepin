@@ -7030,3 +7030,63 @@ a:focus-visible {
   #navbar .btn-search-nav,
   #navbar .btn-hamburger { height: 34px !important; min-height: 34px !important; }
 }
+
+/* Legacy hover-expand rules must not resize or tilt the finished navigation. */
+#navbar .nav-container,
+#navbar .nav-container:hover,
+#navbar .nav-container:focus-within,
+#navbar .nav-container.menu-open,
+#navbar .nav-container.menu-open:hover,
+#navbar .nav-container.menu-open:focus-within {
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  transform-style: flat !important;
+  transition: none !important;
+}
+
+#navbar .nav-logo,
+#navbar .nav-container:hover .nav-logo,
+#navbar .nav-container:focus-within .nav-logo {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+#navbar .nav-actions,
+#navbar .nav-container:hover .nav-actions,
+#navbar .nav-container:focus-within .nav-actions {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  align-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (min-width: 761px) {
+  #navbar #navLinks,
+  #navbar .nav-container:hover #navLinks,
+  #navbar .nav-container:focus-within #navLinks {
+    position: static !important;
+    display: flex !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: 44px !important;
+    margin: 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
