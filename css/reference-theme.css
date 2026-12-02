@@ -5671,8 +5671,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 82px; }
   #navbar .btn-scan-nav::after { display: none !important; }
   #navbar .btn-scan-nav svg { animation: none !important; width: 16px !important; height: 16px !important; }
   #navbar .btn-scan-nav:hover {
-    background: #b65c3a !important;
-    border-color: #b65c3a !important;
+    background: #5b442d !important;
+    border-color: #5b442d !important;
     color: #ffffff !important;
     transform: translateY(-1px) !important;
   }
@@ -6410,7 +6410,7 @@ a:focus-visible {
   place-items: center;
   border: 1px solid rgba(238, 234, 215, .34);
   border-radius: 50%;
-  background: #b65c3a;
+  background: #412d15;
   box-shadow: inset 0 1px 0 rgba(255, 250, 240, .22), 0 2px 8px rgba(0, 0, 0, .18);
 }
 
@@ -6862,7 +6862,7 @@ a:focus-visible {
 #navbar .btn-scan-nav {
   width: auto !important;
   color: #fffaf0 !important;
-  background: #b65c3a !important;
+  background: #412d15 !important;
   border-color: rgba(255, 250, 240, .3) !important;
   font-size: .7rem !important;
 }
@@ -7154,14 +7154,14 @@ a:focus-visible {
 #navbar .btn-scan-nav,
 #navbar .nav-container:hover .btn-scan-nav,
 #navbar .nav-container:focus-within .btn-scan-nav {
-  background: rgba(182, 92, 58, .82) !important;
+  background: rgba(65, 45, 21, .82) !important;
   border-color: rgba(255, 250, 240, .28) !important;
 }
 
 #navbar .btn-scan-nav:hover,
 #navbar .nav-container:hover .btn-scan-nav:hover,
 #navbar .nav-container:focus-within .btn-scan-nav:hover {
-  background: rgba(182, 92, 58, .94) !important;
+  background: rgba(82, 59, 33, .94) !important;
   border-color: rgba(255, 250, 240, .44) !important;
 }
 
@@ -7248,14 +7248,14 @@ a:focus-visible {
 #navbar .nav-container:hover .btn-scan-nav,
 #navbar .nav-container:focus-within .btn-scan-nav {
   color: #fffaf0 !important;
-  background: #b65c3a !important;
+  background: #412d15 !important;
   border-color: rgba(255, 250, 240, .3) !important;
 }
 
 #navbar .btn-scan-nav:hover,
 #navbar .nav-container:hover .btn-scan-nav:hover,
 #navbar .nav-container:focus-within .btn-scan-nav:hover {
-  background: #bd6545 !important;
+  background: #5b442d !important;
   border-color: rgba(255, 250, 240, .48) !important;
 }
 
@@ -7507,7 +7507,7 @@ a:focus-visible {
 #navbar .btn-scan-nav,
 #navbar .nav-container:hover .btn-scan-nav,
 #navbar .nav-container:focus-within .btn-scan-nav {
-  background: rgba(182, 92, 58, .9) !important;
+  background: rgba(65, 45, 21, .9) !important;
   border-color: rgba(255, 250, 240, .46) !important;
   box-shadow: 0 5px 14px rgba(20, 13, 7, .16), inset 0 1px 0 rgba(255, 250, 240, .16) !important;
 }
