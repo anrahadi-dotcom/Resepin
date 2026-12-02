@@ -17,7 +17,7 @@
 }
 
 #page-home .recipe-takeover-viewport > section.featured-recipes > .container {
-  @apply [position:relative] [z-index:1] [width:100%];
+  @apply [position:relative] [z-index:1] [width:100%] [margin-inline:auto];
 }
 
 #page-home .recipe-takeover-viewport > section.featured-recipes .section-header {
