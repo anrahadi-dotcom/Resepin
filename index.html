@@ -685,7 +685,7 @@
 
   <!-- ===== PAGE: ACCOUNT SETTINGS ===== -->
   <div class="page [display:none] [min-height:100vh]" id="page-profil" role="main" tabindex="-1">
-    <div class="account-page container [margin:0_auto]">
+    <div class="account-page">
       <div class="settings-topbar">
         <button class="settings-back-btn" type="button" @click="go('home')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
@@ -694,14 +694,12 @@
       </div>
 
       <header class="account-header">
-        <div class="account-header-main">
-          <span class="account-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-          </span>
-          <div class="account-header-copy">
-            <h1>Pengaturan</h1>
-            <p>Kelola preferensi memasak dan data yang tersimpan di browser perangkat ini.</p>
-          </div>
+        <span class="account-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </span>
+        <div class="account-header-copy">
+          <h1>Pengaturan</h1>
+          <p>Kelola preferensi memasak dan data yang tersimpan di browser perangkat ini.</p>
         </div>
         <div class="settings-summary-pills" aria-label="Ringkasan data lokal">
           <div class="settings-summary-pill">
@@ -715,136 +713,132 @@
         </div>
       </header>
 
-      <div class="settings-layout">
-        <div class="settings-main-col">
-          <section class="settings-panel" aria-labelledby="cookingPrefsTitle">
-            <div class="settings-panel-head">
-              <h2 id="cookingPrefsTitle">Preferensi Dapur</h2>
-              <p>Sesuaikan cara Resepin mencocokkan bahan dan menampilkan porsi resep.</p>
-            </div>
+      <div class="settings-stack">
+        <section class="settings-panel" aria-labelledby="cookingPrefsTitle">
+          <div class="settings-panel-head">
+            <h2 id="cookingPrefsTitle">Preferensi Dapur</h2>
+            <p>Sesuaikan cara Resepin mencocokkan bahan dan menampilkan porsi resep.</p>
+          </div>
 
-            <div class="settings-row">
-              <div class="settings-row-copy">
-                <span class="settings-row-title" id="pantrySettingLabel">Anggap bahan pokok selalu tersedia</span>
-                <p>Garam, gula, minyak, air, merica, bawang merah, dan bawang putih otomatis dianggap ada saat mencari resep.</p>
-              </div>
+          <div class="settings-row">
+            <div class="settings-row-copy">
+              <span class="settings-row-title" id="pantrySettingLabel">Anggap bahan pokok selalu tersedia</span>
+              <p>Garam, gula, minyak, air, merica, bawang merah, dan bawang putih otomatis dianggap ada saat mencari resep.</p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              class="settings-switch"
+              :class="{ 'is-on': settingsPantryBasics }"
+              :aria-checked="String(settingsPantryBasics)"
+              aria-labelledby="pantrySettingLabel"
+              @click="toggleSettingsPantryBasics"
+            >
+              <span class="settings-switch-thumb" aria-hidden="true"></span>
+              <span class="visually-hidden [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,0,0,0)] [white-space:nowrap] [border:0]">{{ settingsPantryBasics ? 'Aktif' : 'Nonaktif' }}</span>
+            </button>
+          </div>
+
+          <div class="settings-row settings-row--stacked">
+            <div class="settings-row-copy">
+              <span class="settings-row-title" id="servingsSettingLabel">Porsi default saat membuka resep</span>
+              <p>Jumlah takaran bahan akan langsung disesuaikan ketika kamu membuka detail resep.</p>
+            </div>
+            <div class="settings-segmented" role="group" aria-labelledby="servingsSettingLabel">
+              <button
+                v-for="opt in settingsServingsOptions"
+                :key="opt.value"
+                type="button"
+                class="settings-seg-btn"
+                :class="{ active: settingsDefaultServings === opt.value }"
+                :aria-pressed="settingsDefaultServings === opt.value"
+                @click="selectDefaultServings(opt.value)"
+              >
+                {{ opt.label }}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-panel" aria-labelledby="localDataTitle">
+          <div class="settings-panel-head">
+            <h2 id="localDataTitle">Data &amp; Privasi Lokal</h2>
+            <p>Semua data disimpan hanya di browser ini dan bisa dibersihkan kapan saja.</p>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-copy">
+              <span class="settings-row-title">Resep Tersimpan</span>
+              <p>{{ settingsSavedCount > 0 ? `${settingsSavedCount} resep tersimpan di browser ini.` : 'Belum ada resep yang disimpan.' }}</p>
+            </div>
+            <div class="settings-row-actions">
+              <button type="button" class="settings-btn-secondary" @click="go('tersimpan')">Lihat</button>
               <button
                 type="button"
-                role="switch"
-                class="settings-switch"
-                :class="{ 'is-on': settingsPantryBasics }"
-                :aria-checked="String(settingsPantryBasics)"
-                aria-labelledby="pantrySettingLabel"
-                @click="toggleSettingsPantryBasics"
+                class="settings-btn-danger"
+                :disabled="settingsSavedCount === 0"
+                @click="handleClearSaved"
               >
-                <span class="settings-switch-thumb" aria-hidden="true"></span>
-                <span class="visually-hidden [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,0,0,0)] [white-space:nowrap] [border:0]">{{ settingsPantryBasics ? 'Aktif' : 'Nonaktif' }}</span>
+                {{ confirmClearSaved ? 'Yakin hapus?' : 'Hapus semua' }}
               </button>
             </div>
-
-            <div class="settings-row settings-row--stacked">
-              <div class="settings-row-copy">
-                <span class="settings-row-title" id="servingsSettingLabel">Porsi default saat membuka resep</span>
-                <p>Jumlah takaran bahan akan langsung disesuaikan ketika kamu membuka detail resep.</p>
-              </div>
-              <div class="settings-segmented" role="group" aria-labelledby="servingsSettingLabel">
-                <button
-                  v-for="opt in settingsServingsOptions"
-                  :key="opt.value"
-                  type="button"
-                  class="settings-seg-btn"
-                  :class="{ active: settingsDefaultServings === opt.value }"
-                  :aria-pressed="settingsDefaultServings === opt.value"
-                  @click="selectDefaultServings(opt.value)"
-                >
-                  {{ opt.label }}
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <section class="settings-panel" aria-labelledby="localDataTitle">
-            <div class="settings-panel-head">
-              <h2 id="localDataTitle">Data &amp; Privasi Lokal</h2>
-              <p>Semua data disimpan hanya di browser ini dan bisa dibersihkan kapan saja.</p>
-            </div>
-
-            <div class="settings-row">
-              <div class="settings-row-copy">
-                <span class="settings-row-title">Resep Tersimpan</span>
-                <p>{{ settingsSavedCount > 0 ? `${settingsSavedCount} resep tersimpan di browser ini.` : 'Belum ada resep yang disimpan.' }}</p>
-              </div>
-              <div class="settings-row-actions">
-                <button type="button" class="settings-btn-secondary" @click="go('tersimpan')">Lihat</button>
-                <button
-                  type="button"
-                  class="settings-btn-danger"
-                  :disabled="settingsSavedCount === 0"
-                  @click="handleClearSaved"
-                >
-                  {{ confirmClearSaved ? 'Yakin hapus?' : 'Hapus semua' }}
-                </button>
-              </div>
-            </div>
-
-            <div class="settings-row">
-              <div class="settings-row-copy">
-                <span class="settings-row-title">Riwayat Chat Chef Resepin</span>
-                <p>{{ settingsChatCount > 0 ? `${settingsChatCount} pesan tersimpan (otomatis terhapus setelah 24 jam).` : 'Tidak ada riwayat percakapan tersimpan.' }}</p>
-              </div>
-              <div class="settings-row-actions">
-                <button
-                  type="button"
-                  class="settings-btn-danger"
-                  :disabled="settingsChatCount === 0"
-                  @click="handleClearChat"
-                >
-                  Bersihkan
-                </button>
-              </div>
-            </div>
-
-            <div class="settings-row">
-              <div class="settings-row-copy">
-                <span class="settings-row-title">Statistik Aktivitas Dapur</span>
-                <p>{{ settingsRecipesOpened }} resep dibuka, {{ settingsIngredientsUsed }} bahan terpakai dari scan.</p>
-              </div>
-              <div class="settings-row-actions">
-                <button
-                  type="button"
-                  class="settings-btn-secondary"
-                  :disabled="settingsRecipesOpened === 0 && settingsIngredientsUsed === 0"
-                  @click="handleResetStats"
-                >
-                  Reset
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <aside class="settings-side-col" aria-label="Informasi penyimpanan dan pintasan">
-          <div class="settings-sidebar-card">
-            <h3>Tanpa Akun, Tetap Privat</h3>
-            <p>Resepin tidak mewajibkan login. Preferensi dapur, daftar resep favorit, dan riwayat singkat Chef Resepin hanya tersimpan di perangkat ini.</p>
-            <div class="settings-sidebar-divider"></div>
-            <h4>Pintasan Cepat</h4>
-            <nav class="settings-quick-links" aria-label="Pintasan fitur Resepin">
-              <button type="button" class="settings-quick-link" @click="go('resep')">
-                <span>Jelajahi Katalog Resep</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
-              <button type="button" class="settings-quick-link" @click="go('scan')">
-                <span>Scan Bahan dari Foto</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
-              <button type="button" class="settings-quick-link" @click="go('chef')">
-                <span>Tanya Chef Resepin</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
-            </nav>
           </div>
-        </aside>
+
+          <div class="settings-row">
+            <div class="settings-row-copy">
+              <span class="settings-row-title">Riwayat Chat Chef Resepin</span>
+              <p>{{ settingsChatCount > 0 ? `${settingsChatCount} pesan tersimpan (otomatis terhapus setelah 24 jam).` : 'Tidak ada riwayat percakapan tersimpan.' }}</p>
+            </div>
+            <div class="settings-row-actions">
+              <button
+                type="button"
+                class="settings-btn-danger"
+                :disabled="settingsChatCount === 0"
+                @click="handleClearChat"
+              >
+                Bersihkan
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-copy">
+              <span class="settings-row-title">Statistik Aktivitas Dapur</span>
+              <p>{{ settingsRecipesOpened }} resep dibuka, {{ settingsIngredientsUsed }} bahan terpakai dari scan.</p>
+            </div>
+            <div class="settings-row-actions">
+              <button
+                type="button"
+                class="settings-btn-secondary"
+                :disabled="settingsRecipesOpened === 0 && settingsIngredientsUsed === 0"
+                @click="handleResetStats"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-panel settings-footer-panel" aria-label="Informasi penyimpanan dan pintasan">
+          <div class="settings-footer-copy">
+            <h3>Tanpa Akun, Tetap Privat</h3>
+            <p>Resepin bekerja tanpa login. Preferensi dapur, daftar resep favorit, dan riwayat singkat Chef Resepin hanya tersimpan di perangkat ini.</p>
+          </div>
+          <nav class="settings-quick-links" aria-label="Pintasan fitur Resepin">
+            <button type="button" class="settings-quick-link" @click="go('resep')">
+              <span>Katalog Resep</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="settings-quick-link" @click="go('scan')">
+              <span>Scan Bahan</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="settings-quick-link" @click="go('chef')">
+              <span>Tanya Chef</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </nav>
+        </section>
       </div>
     </div>
   </div>
