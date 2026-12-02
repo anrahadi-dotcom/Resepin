@@ -6369,10 +6369,10 @@ a:focus-visible {
   overflow: visible;
   border: 1px solid rgba(225, 220, 201, .22);
   border-radius: 999px !important;
-  background: rgba(31, 21, 12, .97) !important;
+  background: rgba(31, 21, 12, .9) !important;
   box-shadow: 0 12px 34px rgba(20, 13, 7, .22), inset 0 1px 0 rgba(255, 255, 255, .11) !important;
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
   transform: none !important;
   transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease;
   pointer-events: auto;
@@ -6408,12 +6408,18 @@ a:focus-visible {
   width: 32px;
   height: 32px;
   place-items: center;
-  border: 1px solid rgba(31, 21, 12, .1);
+  border: 1px solid rgba(238, 234, 215, .34);
   border-radius: 50%;
-  background: #e1dcc9;
+  background: #b65c3a;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, .22), 0 2px 8px rgba(0, 0, 0, .18);
 }
 
 #navbar .nav-logo .logo-icon svg { width: 23px; height: 23px; }
+#navbar .nav-logo .logo-icon svg path,
+#navbar .nav-logo .logo-icon svg circle:nth-of-type(2) {
+  stroke: #fffaf0 !important;
+}
+#navbar .nav-logo .logo-icon svg circle:nth-of-type(2) { fill: none !important; }
 #navbar .nav-brand-copy {
   display: grid;
   gap: 1px;
