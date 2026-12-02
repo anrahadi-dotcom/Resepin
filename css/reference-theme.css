@@ -6309,6 +6309,15 @@ a:focus-visible {
   padding: 20px 24px 18px !important;
   text-align: center !important;
 }
+#page-jelajahi .jelajahi-section {
+  margin-bottom: 48px !important;
+}
+#page-jelajahi .jelajahi-section h2 {
+  margin-bottom: 16px !important;
+}
+#page-jelajahi .explore-results-count {
+  margin: -6px 0 18px !important;
+}
 #page-jelajahi .quick-recipes-list {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
