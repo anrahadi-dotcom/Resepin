@@ -7090,3 +7090,28 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+/* Keep isolated action pills steady on hover; only tint their surface. */
+#navbar .btn-scan-nav,
+#navbar .btn-avatar,
+#navbar .btn-search-nav,
+#navbar .btn-hamburger {
+  transform: none !important;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease !important;
+}
+
+#navbar .btn-scan-nav:hover {
+  color: #fffaf0 !important;
+  background: #9f4b30 !important;
+  border-color: rgba(255, 250, 240, .42) !important;
+  transform: none !important;
+}
+
+#navbar .btn-avatar:hover,
+#navbar .btn-search-nav:hover,
+#navbar .btn-hamburger:hover {
+  color: #f4efe3 !important;
+  background: rgba(225, 220, 201, .16) !important;
+  border-color: rgba(225, 220, 201, .48) !important;
+  transform: none !important;
+}
