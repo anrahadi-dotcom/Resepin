@@ -87,7 +87,7 @@
   </svg>
 
   <!-- ===== NAVBAR ===== -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Navigasi utama">
     <div class="nav-container" :class="{ 'menu-open': menuOpen }">
       <a class="nav-logo" href="#/" aria-label="Resepin, kembali ke Beranda" @click.prevent="go('home')">
         <div class="logo-icon">
@@ -103,6 +103,10 @@
             </defs>
           </svg>
         </div>
+        <span class="nav-brand-copy">
+          <strong>Resepin</strong>
+          <small>Masak dari sisa</small>
+        </span>
       </a>
 
       <div class="nav-links" id="navLinks">
