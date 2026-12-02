@@ -32,6 +32,7 @@ let cookingTimerInterval = null;
 let previousRecipeFocus = null;
 const PERSONAL_STATS_KEY = 'resepin-personal-stats-v1';
 const FAVORITE_RECIPE_IDS_KEY = 'resep-favorite-ids-v1';
+const DEFAULT_SERVINGS_KEY = 'resep-default-servings';
 const TAKEOVER_SEGMENT_VIEWPORTS = 2;
 const TAKEOVER_DELAY_VIEWPORTS = 0.35;
 let personalStatsMemory = { ingredientsUsed: 0, recipesOpened: 0 };
@@ -548,38 +549,62 @@ function toggleMenu(isOpen) {
   links.classList.toggle('open', shouldOpen);
 }
 
-function applyTheme(theme) {
-  const selected = theme === 'dark' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = selected;
-  document.body.dataset.theme = selected;
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = selected === 'dark' ? '#1f150c' : '#e1dcc9';
-  const button = document.getElementById('themeToggle');
-  const label = document.getElementById('themeLabel');
-  const icon = document.getElementById('themeIcon');
-  const nextTheme = selected === 'dark' ? 'light' : 'dark';
-  if (label) label.textContent = nextTheme === 'dark' ? 'Gelap' : 'Terang';
-  if (icon) {
-    icon.innerHTML = nextTheme === 'dark'
-      ? '<path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/>'
-      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
-  }
-  if (button) {
-    button.setAttribute('aria-label', `Aktifkan mode ${nextTheme === 'dark' ? 'gelap' : 'terang'}`);
-    button.setAttribute('aria-pressed', String(selected === 'dark'));
-  }
-  try { localStorage.setItem('resep-theme', selected); } catch (_) { /* Theme still works for this page view. */ }
-}
-
-function toggleTheme() {
-  applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
-}
-
 function initTheme() {
-  let savedTheme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  try { savedTheme = localStorage.getItem('resep-theme') || savedTheme; } catch (_) { /* Use the system theme when storage is unavailable. */ }
-  applyTheme(savedTheme);
+  document.documentElement.dataset.theme = 'light';
+  document.body.dataset.theme = 'light';
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = '#e1dcc9';
+  try { localStorage.removeItem('resep-theme'); } catch (_) { /* Ignore storage errors. */ }
 }
+
+function readDefaultServings() {
+  try {
+    const raw = localStorage.getItem(DEFAULT_SERVINGS_KEY);
+    if (!raw || raw === 'default') return 'default';
+    const parsed = Number.parseInt(raw, 10);
+    return [1, 2, 4].includes(parsed) ? String(parsed) : 'default';
+  } catch (_) {
+    return 'default';
+  }
+}
+
+function setDefaultServings(value) {
+  const normalized = ['1', '2', '4'].includes(String(value)) ? String(value) : 'default';
+  try { localStorage.setItem(DEFAULT_SERVINGS_KEY, normalized); } catch (_) { /* Keep in memory if storage unavailable. */ }
+  return normalized;
+}
+
+function clearSavedRecipes() {
+  try { localStorage.removeItem(FAVORITE_RECIPE_IDS_KEY); } catch (_) { /* Ignore storage errors. */ }
+  renderSavedRecipes();
+  renderRecipesGrid();
+  renderFeaturedRecipes();
+}
+
+function resetPersonalStats() {
+  personalStatsMemory = { ingredientsUsed: 0, recipesOpened: 0 };
+  try { localStorage.removeItem(PERSONAL_STATS_KEY); } catch (_) { /* Ignore storage errors. */ }
+  renderPersonalStats(personalStatsMemory);
+}
+
+function getResepinSettingsSnapshot() {
+  const stats = readPersonalStats();
+  const chatMessages = typeof readChefChatMemory === 'function' ? readChefChatMemory() : [];
+  return {
+    pantryBasics: Boolean(assumePantryBasics),
+    defaultServings: readDefaultServings(),
+    savedCount: readFavoriteRecipeIds().length,
+    chatCount: Array.isArray(chatMessages) ? chatMessages.length : 0,
+    recipesOpened: stats.recipesOpened,
+    ingredientsUsed: stats.ingredientsUsed
+  };
+}
+
+window.setAssumePantryBasics = setAssumePantryBasics;
+window.setDefaultServings = setDefaultServings;
+window.clearSavedRecipes = clearSavedRecipes;
+window.resetPersonalStats = resetPersonalStats;
+window.getResepinSettingsSnapshot = getResepinSettingsSnapshot;
 
 // ============================================================
 // PARTICLES (Hero Section)
@@ -1086,7 +1111,10 @@ function recipeMatch(recipe, available = currentIngredientNames()) {
 function setAssumePantryBasics(enabled) {
   assumePantryBasics = Boolean(enabled);
   try { localStorage.setItem('resep-assume-pantry-basics', String(assumePantryBasics)); } catch (_) { /* Keep the current page preference for this session. */ }
+  const pantryToggle = document.getElementById('assumePantryBasics');
+  if (pantryToggle) pantryToggle.checked = assumePantryBasics;
   renderRecipesGrid();
+  window.resepinApp?.refreshSettingsSummary?.();
 }
 
 function setRecipeSort(sortBy) {
@@ -1479,7 +1507,11 @@ function openRecipeModal(title, time, servings, ingredients, steps, { updateRout
   }
   document.getElementById('modalTitle').textContent = title;
   activeModalRecipe = recipe;
-  activeModalServings = recipe?.servingsCount || Number.parseInt(servings, 10) || 1;
+  const preferredServings = readDefaultServings();
+  const hasScalableQuantities = Boolean(recipe?.ingredientDetails?.some(item => Number.isFinite(item.amount)));
+  activeModalServings = hasScalableQuantities && preferredServings !== 'default'
+    ? Number.parseInt(preferredServings, 10)
+    : (recipe?.servingsCount || Number.parseInt(servings, 10) || 1);
   document.getElementById('modalMeta').innerHTML = `
     <span><svg class="ui-icon [display:inline-block] [flex:0_0_auto] [fill:none] [stroke:currentColor] [stroke-width:1.75] [stroke-linecap:round] [stroke-linejoin:round] [vertical-align:middle]" aria-hidden="true"><use href="#ui-icon-clock"/></svg>${time}</span>
     <span><svg class="ui-icon [display:inline-block] [flex:0_0_auto] [fill:none] [stroke:currentColor] [stroke-width:1.75] [stroke-linecap:round] [stroke-linejoin:round] [vertical-align:middle]" aria-hidden="true"><use href="#ui-icon-users"/></svg>${servings}</span>

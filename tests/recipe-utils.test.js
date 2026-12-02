@@ -110,8 +110,8 @@ test('phase three preserves one main landmark per route and manages focus and th
   assert.match(html, /<a class="[^"]*\bskip-link\b[^"]*"[^>]*onclick="focusActivePage\(event\)"/);
   assert.match(main, /window\.focusActivePage = focusActivePage/);
   assert.match(main, /requestAnimationFrame\(\(\) => document\.getElementById\(`page-\$\{page\}`\)\?\.focus/);
-  assert.ok(html.indexOf("localStorage.getItem('resep-theme')") < html.indexOf('rel="stylesheet"'));
-  assert.match(html, /document\.body\.dataset\.theme = document\.documentElement\.dataset\.theme/);
+  assert.ok(html.indexOf("document.documentElement.dataset.theme = 'light'") < html.indexOf('rel="stylesheet"'));
+  assert.match(html, /document\.body\.dataset\.theme = 'light'/);
   assert.match(html, /role="dialog" aria-modal="false"/);
   assert.doesNotMatch(html, /trapFloatingChatFocus/);
 });

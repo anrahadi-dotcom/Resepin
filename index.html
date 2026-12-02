@@ -17,12 +17,8 @@
   <meta name="twitter:image" content="https://resepin-3k1.pages.dev/assets/img/og-resepin.jpg" />
   <meta name="theme-color" content="#e1dcc9" />
   <script>
-    try {
-      const storedTheme = localStorage.getItem('resep-theme');
-      const preferredTheme = storedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.dataset.theme = preferredTheme === 'dark' ? 'dark' : 'light';
-      document.querySelector('meta[name="theme-color"]').content = preferredTheme === 'dark' ? '#1f150c' : '#e1dcc9';
-    } catch (_) { document.documentElement.dataset.theme = 'light'; }
+    try { localStorage.removeItem('resep-theme'); } catch (_) {}
+    document.documentElement.dataset.theme = 'light';
   </script>
   <title>Resepin — Masak dari Sisa, Praktis & Lezat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +31,7 @@
   <script src="/assets/vendor/vue-3.5.22.global.prod.js" defer></script>
 </head>
 <body>
-  <script>document.body.dataset.theme = document.documentElement.dataset.theme || 'light';</script>
+  <script>document.body.dataset.theme = 'light';</script>
   <div class="recipe-intro" id="recipeIntro" role="status" aria-live="polite" aria-label="Menyiapkan resepmu">
     <div class="recipe-intro-scene" aria-hidden="true">
       <div class="recipe-intro-lamp"><span></span><i></i></div>
@@ -91,10 +87,10 @@
   </svg>
 
   <!-- ===== NAVBAR ===== -->
-  <nav class="navbar [position:fixed] [top:0] [left:0] [right:0] [z-index:var(--z-nav)] [padding:0_24px] [height:68px] [display:flex] [align-items:center] [background:transparent] [backdrop-filter:none] [-webkit-backdrop-filter:none] [border-bottom:1px_solid_var(--border)] [transition:none] [box-shadow:none] [border-bottom-color:transparent]" id="navbar">
-    <div class="nav-container [max-width:calc(100vw_-_36px)] [width:fit-content] [margin:0_auto] [display:flex] [align-items:center] [justify-content:center] [gap:12px] [min-width:0] [padding:8px_12px] [border:1px_solid_rgba(225,220,201,.2)] [border-radius:999px] [position:relative] [background:rgba(20,16,13,.38)] [box-shadow:0_12px_34px_rgba(0,0,0,.2),_inset_0_1px_0_rgba(255,255,255,.17),_inset_0_-1px_0_rgba(255,255,255,.045)] [backdrop-filter:blur(24px)_saturate(155%)] [-webkit-backdrop-filter:blur(24px)_saturate(155%)] [transition:transform_.48s_cubic-bezier(.18,1.22,.34,1),_box-shadow_.3s_ease]" :class="{ 'menu-open': menuOpen }">
-      <a class="nav-logo [display:flex] [align-items:center] [gap:10px] [font-family:var(--font-display)] [font-size:1.4rem] [font-weight:400] [color:#e1dcc9] [flex:0_0_38px] [width:38px] [height:42px] [justify-content:center]" href="#/" aria-label="Resepin, kembali ke Beranda" @click.prevent="go('home')">
-        <div class="logo-icon [width:36px] [height:36px] [display:flex] [align-items:center] [justify-content:center] [background:var(--bg-surface)] [border-radius:50%]">
+  <nav class="navbar" id="navbar">
+    <div class="nav-container" :class="{ 'menu-open': menuOpen }">
+      <a class="nav-logo" href="#/" aria-label="Resepin, kembali ke Beranda" @click.prevent="go('home')">
+        <div class="logo-icon">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="16" cy="16" r="15" fill="url(#logoGrad)" opacity="0.12"/>
             <circle cx="16" cy="17" r="8" stroke="url(#logoGrad)" stroke-width="2.2" fill="none"/>
@@ -109,18 +105,18 @@
         </div>
       </a>
 
-      <div class="nav-links [display:flex] [align-items:center] [gap:2px] [flex:0_1_auto] [justify-content:center] [margin-left:auto] [padding:3px] [border:0] [border-radius:999px] [background:transparent] [border-color:transparent] [box-shadow:none] [backdrop-filter:none] [-webkit-backdrop-filter:none]" id="navLinks">
-        <a class="nav-link active [padding:9px_11px] [border-radius:999px] [font-size:.85rem] [font-weight:500] [color:rgba(225,220,201,.76)] [transition:color_.2s_ease,_background_.2s_ease,_box-shadow_.2s_ease] [white-space:nowrap] hover:[color:#fff] hover:[background:rgba(225,220,201,.1)] focus-visible:[outline:2px_solid_rgba(225,220,201,.64)] focus-visible:[outline-offset:2px]" data-page="home" href="#/" aria-current="page" @click.prevent="go('home')">Beranda</a>
-        <a class="nav-link [padding:9px_11px] [border-radius:999px] [font-size:.85rem] [font-weight:500] [color:rgba(225,220,201,.76)] [transition:color_.2s_ease,_background_.2s_ease,_box-shadow_.2s_ease] [white-space:nowrap] hover:[color:#fff] hover:[background:rgba(225,220,201,.1)] focus-visible:[outline:2px_solid_rgba(225,220,201,.64)] focus-visible:[outline-offset:2px]" data-page="resep" href="#/resep" @click.prevent="go('resep')">Resep</a>
-        <a class="nav-link [padding:9px_11px] [border-radius:999px] [font-size:.85rem] [font-weight:500] [color:rgba(225,220,201,.76)] [transition:color_.2s_ease,_background_.2s_ease,_box-shadow_.2s_ease] [white-space:nowrap] hover:[color:#fff] hover:[background:rgba(225,220,201,.1)] focus-visible:[outline:2px_solid_rgba(225,220,201,.64)] focus-visible:[outline-offset:2px]" data-page="chef" href="#/chef" @click.prevent="go('chef')">Chef Resepin</a>
-        <a class="nav-link [padding:9px_11px] [border-radius:999px] [font-size:.85rem] [font-weight:500] [color:rgba(225,220,201,.76)] [transition:color_.2s_ease,_background_.2s_ease,_box-shadow_.2s_ease] [white-space:nowrap] hover:[color:#fff] hover:[background:rgba(225,220,201,.1)] focus-visible:[outline:2px_solid_rgba(225,220,201,.64)] focus-visible:[outline-offset:2px]" data-page="jelajahi" href="#/jelajahi" @click.prevent="go('jelajahi')">Jelajahi</a>
-        <a class="nav-link [padding:9px_11px] [border-radius:999px] [font-size:.85rem] [font-weight:500] [color:rgba(225,220,201,.76)] [transition:color_.2s_ease,_background_.2s_ease,_box-shadow_.2s_ease] [white-space:nowrap] hover:[color:#fff] hover:[background:rgba(225,220,201,.1)] focus-visible:[outline:2px_solid_rgba(225,220,201,.64)] focus-visible:[outline-offset:2px]" data-page="tersimpan" href="#/tersimpan" @click.prevent="go('tersimpan')">Tersimpan</a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link active" data-page="home" href="#/" aria-current="page" @click.prevent="go('home')">Beranda</a>
+        <a class="nav-link" data-page="resep" href="#/resep" @click.prevent="go('resep')">Resep</a>
+        <a class="nav-link" data-page="chef" href="#/chef" @click.prevent="go('chef')">Chef Resepin</a>
+        <a class="nav-link" data-page="jelajahi" href="#/jelajahi" @click.prevent="go('jelajahi')">Jelajahi</a>
+        <a class="nav-link" data-page="tersimpan" href="#/tersimpan" @click.prevent="go('tersimpan')">Tersimpan</a>
         <div class="nav-search-wrap" :class="{ 'is-open': navSearchOpen }">
-          <button class="nav-link nav-search-toggle [padding:9px_11px] [border-radius:999px] [font-size:.85rem] [font-weight:500] [color:rgba(225,220,201,.76)] [transition:color_.2s_ease,_background_.2s_ease,_box-shadow_.2s_ease] [white-space:nowrap] hover:[color:#fff] hover:[background:rgba(225,220,201,.1)] focus-visible:[outline:2px_solid_rgba(225,220,201,.64)] focus-visible:[outline-offset:2px]" type="button" :aria-label="navSearchOpen ? 'Tutup pencarian resep' : 'Buka pencarian resep'" title="Cari resep" :aria-expanded="navSearchOpen" aria-controls="navIngredientSearch" @click.stop="toggleNavSearch">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <button class="nav-link nav-search-toggle" type="button" :aria-label="navSearchOpen ? 'Tutup pencarian resep' : 'Buka pencarian resep'" title="Cari resep" :aria-expanded="navSearchOpen" aria-controls="navIngredientSearch" @click.stop="toggleNavSearch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
             <span class="visually-hidden [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,0,0,0)] [white-space:nowrap] [border:0]">Cari resep</span>
           </button>
-          <form class="nav-ingredient-search [position:absolute] [z-index:12] [display:grid] [flex:0_1_190px] [align-items:center] [gap:10px_9px] [min-width:0] [height:auto] [padding:15px] [color:#e1dcc9] [border:1px_solid_rgba(225,220,201,.2)] [border-radius:20px] [background:rgba(31,24,17,.68)] [backdrop-filter:blur(26px)_saturate(125%)] [-webkit-backdrop-filter:blur(26px)_saturate(125%)] [max-width:none] [top:calc(100%_+_1px)] [left:50%] [grid-template-columns:minmax(0,1fr)_116px] [grid-template-rows:auto_46px_auto_auto] [width:min(438px,calc(100vw_-_32px))] [min-height:0] [overflow:visible] [box-shadow:0_18px_40px_rgba(0,0,0,.25),_inset_0_1px_0_rgba(255,255,255,.09)] [opacity:0] [visibility:hidden] [pointer-events:none] [transform:translate(-50%,-20px)] [transform-origin:top_center] [transition:opacity_.2s_ease,_transform_.56s_cubic-bezier(.16,1.3,.3,1),_visibility_0s_linear_.2s] [border-color:rgba(225,220,201,.16)]" id="navIngredientSearch" :aria-hidden="!navSearchOpen" :inert="!navSearchOpen" @submit.prevent="submitHeroSearch">
+          <form class="nav-ingredient-search" id="navIngredientSearch" :aria-hidden="!navSearchOpen" :inert="!navSearchOpen" @submit.prevent="submitHeroSearch">
             <label class="visually-hidden [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,0,0,0)] [white-space:nowrap] [border:0]" for="heroIngredientSearch">Cari resep dari bahan</label>
             <div class="nav-search-heading [grid-column:1_/_-1] [grid-row:1] [display:grid] [gap:3px] [padding:0_2px_2px]">
               <div class="nav-search-heading-top">
@@ -171,20 +167,19 @@
         </div>
       </div>
 
-      <div class="nav-actions [display:flex] [align-items:center] [gap:9px] [flex:0_0_auto]">
-        <button class="btn-scan-nav [display:inline-flex] [align-items:center] [gap:8px] [padding:0_14px] [background:#e1dcc9] [color:#1f150c] [border:1px_solid_rgba(225,220,201,.48)] [border-radius:10px] [font-size:.84rem] [font-weight:700] [cursor:pointer] [transition:var(--transition-bounce)] [position:relative] [isolation:isolate] [overflow:visible] [flex:0_0_auto] [width:auto] [min-width:0] [height:40px] [min-height:40px] hover:[transform:scale(1.05)] hover:[box-shadow:0_5px_18px_rgba(31,21,12,.2)] hover:[background:#412d15] hover:[color:#e1dcc9] hover:[border-color:#8a7254]" aria-label="Scan bahan" title="Scan bahan" @click="go('scan')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <div class="nav-actions">
+        <button class="btn-scan-nav" aria-label="Scan bahan" title="Scan bahan" @click="go('scan')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/><circle cx="12" cy="12" r="3.2"/></svg>
           <span>Scan bahan</span>
         </button>
-        <button class="btn-avatar [width:40px] [height:40px] [border-radius:10px] [background:rgba(225,220,201,.06)] [border:1px_solid_var(--border)] [color:#e1dcc9] [cursor:pointer] [display:flex] [align-items:center] [justify-content:center] [transition:var(--transition)] [min-width:40px] [min-height:40px] [border-color:rgba(225,220,201,.3)] hover:[border-color:#e1dcc9] hover:[color:#1f150c] hover:[background:#e1dcc9]" aria-label="Pengaturan" title="Pengaturan" @click="go('profil')">
+        <button class="btn-avatar" aria-label="Pengaturan" title="Pengaturan" @click="go('profil')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
-        <button class="btn-hamburger [display:none] [flex-direction:column] [gap:5px] [background:none] [border:none] [cursor:pointer] [padding:4px] [border-radius:50%]" id="hamburgerBtn" type="button" :aria-label="menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'" aria-controls="navLinks" :aria-expanded="menuOpen" @click="toggleMenu">
+        <button class="btn-hamburger" id="hamburgerBtn" type="button" :aria-label="menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'" aria-controls="navLinks" :aria-expanded="menuOpen" @click="toggleMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-    <span class="nav-hint [position:absolute] [top:72px] [left:50%] [z-index:5] [padding:7px_11px] [color:rgba(225,220,201,.9)] [border:1px_solid_rgba(225,220,201,.16)] [border-radius:999px] [background:rgba(31,21,12,.76)] [box-shadow:0_8px_20px_rgba(0,0,0,.18)] [backdrop-filter:blur(14px)_saturate(140%)] [-webkit-backdrop-filter:blur(14px)_saturate(140%)] [font-size:.78rem] [font-weight:600] [line-height:1.2] [white-space:nowrap] [opacity:1] [visibility:visible] [pointer-events:none] [transform:translateX(-50%)] [transition:opacity_.18s_ease,_visibility_.18s_ease,_transform_.18s_ease] [font:500_.72rem/1.2_var(--font-body)] [display:block] [animation:nav-hint-float_2.2s_ease-in-out_infinite]" aria-hidden="true">Arahkan mouse ke sini</span>
   </nav>
 
   <!-- ===== PAGE: HOME ===== -->
@@ -691,21 +686,166 @@
   <!-- ===== PAGE: ACCOUNT SETTINGS ===== -->
   <div class="page [display:none] [min-height:100vh]" id="page-profil" role="main" tabindex="-1">
     <div class="account-page container [margin:0_auto]">
-      <button class="back-btn [display:inline-flex] [align-items:center] [gap:6px] [padding:8px_14px] [background:var(--bg-card)] [border:1px_solid_var(--border)] [border-radius:var(--radius-sm)] [color:var(--text-secondary)] [cursor:pointer] [font-size:0.875rem] [font-family:var(--font-body)] [transition:var(--transition)] [margin-bottom:16px] hover:[border-color:var(--primary)] hover:[color:var(--primary)]" @click="go('home')">← Kembali</button>
-      <header class="account-header [display:flex] [align-items:center] [gap:20px] [margin:28px_0_34px]">
-        <span class="account-avatar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></span>
-        <div><p class="account-eyebrow [margin:0_0_4px] [color:var(--text-muted)] [font-size:.72rem] [font-weight:700] [letter-spacing:.14em]">RESEPIN</p><h1>Pengaturan</h1><p>Atur tampilan Resepin sesuai kenyamananmu.</p></div>
-      </header>
-      <section class="account-settings-card [display:flex] [align-items:center] [justify-content:space-between] [gap:20px] [padding:22px_24px] [border:1px_solid_var(--border)] [border-radius:22px] [background:var(--bg-surface)] [box-shadow:0_12px_34px_rgba(31,21,12,.07)]" aria-labelledby="appearanceTitle">
-        <div class="account-setting-copy [display:flex] [align-items:center] [gap:15px]">
-          <span class="account-setting-icon [width:48px] [height:48px]"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg></span>
-          <div><h2 id="appearanceTitle">Tampilan</h2><p>Gunakan tema terang atau gelap.</p></div>
-        </div>
-        <button class="theme-toggle account-theme-toggle [font:600_0.78rem_var(--font-body)] [transition:var(--transition)] [justify-content:center] [min-width:122px] [border-radius:999px] hover:[color:var(--primary)] hover:[border-color:var(--border-hover)] hover:[transform:translateY(-1px)]" id="themeToggle" type="button" @click="toggleTheme" aria-label="Aktifkan mode gelap" title="Ganti tema warna">
-          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <span id="themeLabel">Gelap</span>
+      <div class="settings-topbar">
+        <button class="settings-back-btn" type="button" @click="go('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+          <span>Kembali ke Beranda</span>
         </button>
-      </section>
+      </div>
+
+      <header class="account-header">
+        <div class="account-header-main">
+          <span class="account-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </span>
+          <div class="account-header-copy">
+            <h1>Pengaturan</h1>
+            <p>Kelola preferensi memasak dan data yang tersimpan di browser perangkat ini.</p>
+          </div>
+        </div>
+        <div class="settings-summary-pills" aria-label="Ringkasan data lokal">
+          <div class="settings-summary-pill">
+            <strong>{{ settingsSavedCount }}</strong>
+            <span>Resep tersimpan</span>
+          </div>
+          <div class="settings-summary-pill">
+            <strong>{{ settingsRecipesOpened }}</strong>
+            <span>Resep dibuka</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="settings-layout">
+        <div class="settings-main-col">
+          <section class="settings-panel" aria-labelledby="cookingPrefsTitle">
+            <div class="settings-panel-head">
+              <h2 id="cookingPrefsTitle">Preferensi Dapur</h2>
+              <p>Sesuaikan cara Resepin mencocokkan bahan dan menampilkan porsi resep.</p>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-copy">
+                <span class="settings-row-title" id="pantrySettingLabel">Anggap bahan pokok selalu tersedia</span>
+                <p>Garam, gula, minyak, air, merica, bawang merah, dan bawang putih otomatis dianggap ada saat mencari resep.</p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                class="settings-switch"
+                :class="{ 'is-on': settingsPantryBasics }"
+                :aria-checked="String(settingsPantryBasics)"
+                aria-labelledby="pantrySettingLabel"
+                @click="toggleSettingsPantryBasics"
+              >
+                <span class="settings-switch-thumb" aria-hidden="true"></span>
+                <span class="visually-hidden [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,0,0,0)] [white-space:nowrap] [border:0]">{{ settingsPantryBasics ? 'Aktif' : 'Nonaktif' }}</span>
+              </button>
+            </div>
+
+            <div class="settings-row settings-row--stacked">
+              <div class="settings-row-copy">
+                <span class="settings-row-title" id="servingsSettingLabel">Porsi default saat membuka resep</span>
+                <p>Jumlah takaran bahan akan langsung disesuaikan ketika kamu membuka detail resep.</p>
+              </div>
+              <div class="settings-segmented" role="group" aria-labelledby="servingsSettingLabel">
+                <button
+                  v-for="opt in settingsServingsOptions"
+                  :key="opt.value"
+                  type="button"
+                  class="settings-seg-btn"
+                  :class="{ active: settingsDefaultServings === opt.value }"
+                  :aria-pressed="settingsDefaultServings === opt.value"
+                  @click="selectDefaultServings(opt.value)"
+                >
+                  {{ opt.label }}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-panel" aria-labelledby="localDataTitle">
+            <div class="settings-panel-head">
+              <h2 id="localDataTitle">Data &amp; Privasi Lokal</h2>
+              <p>Semua data disimpan hanya di browser ini dan bisa dibersihkan kapan saja.</p>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-copy">
+                <span class="settings-row-title">Resep Tersimpan</span>
+                <p>{{ settingsSavedCount > 0 ? `${settingsSavedCount} resep tersimpan di browser ini.` : 'Belum ada resep yang disimpan.' }}</p>
+              </div>
+              <div class="settings-row-actions">
+                <button type="button" class="settings-btn-secondary" @click="go('tersimpan')">Lihat</button>
+                <button
+                  type="button"
+                  class="settings-btn-danger"
+                  :disabled="settingsSavedCount === 0"
+                  @click="handleClearSaved"
+                >
+                  {{ confirmClearSaved ? 'Yakin hapus?' : 'Hapus semua' }}
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-copy">
+                <span class="settings-row-title">Riwayat Chat Chef Resepin</span>
+                <p>{{ settingsChatCount > 0 ? `${settingsChatCount} pesan tersimpan (otomatis terhapus setelah 24 jam).` : 'Tidak ada riwayat percakapan tersimpan.' }}</p>
+              </div>
+              <div class="settings-row-actions">
+                <button
+                  type="button"
+                  class="settings-btn-danger"
+                  :disabled="settingsChatCount === 0"
+                  @click="handleClearChat"
+                >
+                  Bersihkan
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-copy">
+                <span class="settings-row-title">Statistik Aktivitas Dapur</span>
+                <p>{{ settingsRecipesOpened }} resep dibuka, {{ settingsIngredientsUsed }} bahan terpakai dari scan.</p>
+              </div>
+              <div class="settings-row-actions">
+                <button
+                  type="button"
+                  class="settings-btn-secondary"
+                  :disabled="settingsRecipesOpened === 0 && settingsIngredientsUsed === 0"
+                  @click="handleResetStats"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="settings-side-col" aria-label="Informasi penyimpanan dan pintasan">
+          <div class="settings-sidebar-card">
+            <h3>Tanpa Akun, Tetap Privat</h3>
+            <p>Resepin tidak mewajibkan login. Preferensi dapur, daftar resep favorit, dan riwayat singkat Chef Resepin hanya tersimpan di perangkat ini.</p>
+            <div class="settings-sidebar-divider"></div>
+            <h4>Pintasan Cepat</h4>
+            <nav class="settings-quick-links" aria-label="Pintasan fitur Resepin">
+              <button type="button" class="settings-quick-link" @click="go('resep')">
+                <span>Jelajahi Katalog Resep</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" class="settings-quick-link" @click="go('scan')">
+                <span>Scan Bahan dari Foto</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" class="settings-quick-link" @click="go('chef')">
+                <span>Tanya Chef Resepin</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </nav>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 

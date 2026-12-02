@@ -28,7 +28,21 @@ createApp({
       menuOpen: false,
       navSearchOpen: false,
       impactYear: 2000,
-      floatingChefChatOpen: false
+      floatingChefChatOpen: false,
+      settingsPantryBasics: false,
+      settingsDefaultServings: 'default',
+      settingsServingsOptions: [
+        { value: 'default', label: 'Asli resep' },
+        { value: '1', label: '1 porsi' },
+        { value: '2', label: '2 porsi' },
+        { value: '4', label: '4 porsi' }
+      ],
+      settingsSavedCount: 0,
+      settingsChatCount: 0,
+      settingsRecipesOpened: 0,
+      settingsIngredientsUsed: 0,
+      confirmClearSaved: false,
+      confirmClearSavedTimer: null
     };
   },
   computed: {
@@ -77,7 +91,8 @@ createApp({
     floatingChefChatOpen(isOpen, wasOpen) {
       if (!isOpen && wasOpen) this.$nextTick(() => document.querySelector('.floating-chef-button')?.focus());
     },
-    activePage() {
+    activePage(nextPage) {
+      if (nextPage === 'profil') this.refreshSettingsSummary();
       this.$nextTick(() => this.syncHeroVideo());
     }
   },
@@ -87,6 +102,7 @@ createApp({
     document.addEventListener('keydown', this.closeMenuOnEscape);
     document.addEventListener('visibilitychange', this.syncHeroVideo);
     this.$nextTick(() => {
+      this.refreshSettingsSummary();
       window.refreshMotionReveals?.();
       const hero = document.querySelector('#page-home .hero');
       if (hero && 'IntersectionObserver' in window) {
@@ -166,6 +182,7 @@ createApp({
       window.navigateToPage(page);
       this.$nextTick(() => {
         if (page === 'chef') window.restoreChefChatHistory?.('chatMessages');
+        if (page === 'profil') this.refreshSettingsSummary();
         window.refreshMotionReveals?.();
       });
     },
@@ -208,8 +225,53 @@ createApp({
         });
       }
     },
-    toggleTheme() {
-      window.toggleTheme();
+    refreshSettingsSummary() {
+      const snapshot = window.getResepinSettingsSnapshot?.();
+      if (!snapshot) return;
+      this.settingsPantryBasics = Boolean(snapshot.pantryBasics);
+      this.settingsDefaultServings = snapshot.defaultServings || 'default';
+      this.settingsSavedCount = snapshot.savedCount || 0;
+      this.settingsChatCount = snapshot.chatCount || 0;
+      this.settingsRecipesOpened = snapshot.recipesOpened || 0;
+      this.settingsIngredientsUsed = snapshot.ingredientsUsed || 0;
+    },
+    toggleSettingsPantryBasics() {
+      const next = !this.settingsPantryBasics;
+      window.setAssumePantryBasics?.(next);
+      this.refreshSettingsSummary();
+      window.showToast?.(next ? 'Bahan pokok dianggap selalu tersedia' : 'Bahan pokok harus dicentang manual', 'success');
+    },
+    selectDefaultServings(value) {
+      const saved = window.setDefaultServings?.(value) || 'default';
+      this.settingsDefaultServings = saved;
+      const label = saved === 'default' ? 'sesuai resep asli' : `${saved} porsi`;
+      window.showToast?.(`Porsi default diatur ke ${label}`, 'success');
+    },
+    handleClearSaved() {
+      if (this.settingsSavedCount === 0) return;
+      if (!this.confirmClearSaved) {
+        this.confirmClearSaved = true;
+        clearTimeout(this.confirmClearSavedTimer);
+        this.confirmClearSavedTimer = setTimeout(() => { this.confirmClearSaved = false; }, 4000);
+        return;
+      }
+      clearTimeout(this.confirmClearSavedTimer);
+      this.confirmClearSaved = false;
+      window.clearSavedRecipes?.();
+      this.refreshSettingsSummary();
+      window.showToast?.('Semua resep tersimpan dihapus', 'success');
+    },
+    handleClearChat() {
+      if (this.settingsChatCount === 0) return;
+      window.clearChefChatMemory?.();
+      this.refreshSettingsSummary();
+      window.showToast?.('Riwayat chat Chef Resepin dibersihkan', 'success');
+    },
+    handleResetStats() {
+      if (this.settingsRecipesOpened === 0 && this.settingsIngredientsUsed === 0) return;
+      window.resetPersonalStats?.();
+      this.refreshSettingsSummary();
+      window.showToast?.('Statistik aktivitas direset', 'success');
     },
     closeModalAndGo(page) {
       window.closeRecipeModal();
