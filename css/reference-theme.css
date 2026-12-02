@@ -6962,3 +6962,71 @@ a:focus-visible {
   #navbar .btn-search-nav,
   #navbar .btn-hamburger { width: 30px !important; min-width: 30px !important; height: 30px !important; min-height: 30px !important; }
 }
+
+/* Join the brand and page links into one slightly roomier navigation capsule. */
+@media (min-width: 761px) {
+  #navbar .nav-container,
+  #navbar .nav-container:hover,
+  #navbar .nav-container:focus-within,
+  #navbar .nav-container.menu-open,
+  #navbar .nav-container.menu-open:hover,
+  #navbar .nav-container.menu-open:focus-within {
+    height: 52px !important;
+    min-height: 52px !important;
+    gap: 6px !important;
+  }
+  #navbar .nav-logo,
+  #navbar .nav-container:hover .nav-logo,
+  #navbar .nav-container:focus-within .nav-logo {
+    height: 44px !important;
+    margin-right: -6px !important;
+    padding: 0 10px 0 12px !important;
+    border-right: 0 !important;
+    border-radius: 999px 0 0 999px !important;
+  }
+  #navbar .nav-logo .logo-icon { flex-basis: 34px !important; width: 34px !important; height: 34px !important; }
+  #navbar .nav-logo .logo-icon svg { width: 24px !important; height: 24px !important; }
+  #navbar .nav-brand-copy strong { font-size: 1rem !important; }
+  #navbar .nav-brand-copy small { font-size: .58rem !important; }
+  #navbar #navLinks,
+  #navbar .nav-container:hover #navLinks,
+  #navbar .nav-container:focus-within #navLinks {
+    height: 44px !important;
+    padding: 4px 5px 4px 0 !important;
+    border-left: 0 !important;
+    border-radius: 0 999px 999px 0 !important;
+  }
+  #navbar .nav-link,
+  #app:has(#page-home.active) #navbar:not(.scrolled) .nav-link,
+  #navbar .nav-container:hover .nav-link,
+  #navbar .nav-container:focus-within .nav-link {
+    min-height: 34px !important;
+    padding: 0 10px !important;
+    font-size: .77rem !important;
+  }
+  #navbar .nav-actions,
+  #navbar .nav-container:hover .nav-actions,
+  #navbar .nav-container:focus-within .nav-actions { height: 44px !important; }
+  #navbar .btn-scan-nav,
+  #navbar .btn-avatar,
+  #navbar .btn-search-nav { height: 38px !important; min-height: 38px !important; }
+  #navbar .btn-search-nav .nav-action-label,
+  #navbar .btn-avatar .nav-action-label { font-size: .74rem !important; }
+}
+
+@media (max-width: 760px) {
+  #navbar .nav-container,
+  #navbar .nav-container:hover,
+  #navbar .nav-container:focus-within,
+  #navbar .nav-container.menu-open,
+  #navbar .nav-container.menu-open:hover,
+  #navbar .nav-container.menu-open:focus-within { height: 48px !important; min-height: 48px !important; }
+  #navbar .nav-logo,
+  #navbar .nav-container:hover .nav-logo,
+  #navbar .nav-container:focus-within .nav-logo { height: 38px !important; }
+  #navbar .nav-logo .logo-icon { flex-basis: 32px !important; width: 32px !important; height: 32px !important; }
+  #navbar .btn-scan-nav,
+  #navbar .btn-avatar,
+  #navbar .btn-search-nav,
+  #navbar .btn-hamburger { height: 34px !important; min-height: 34px !important; }
+}
