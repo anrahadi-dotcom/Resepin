@@ -7222,6 +7222,96 @@ a:focus-visible {
   #navbar #navLinks .nav-link::after { display: none !important; }
 }
 
+/* Keep the brand/link capsule distinct from the separate icon actions. */
+#navbar .nav-container,
+#navbar .nav-container:hover,
+#navbar .nav-container:focus-within,
+#navbar .nav-container.menu-open,
+#navbar .nav-container.menu-open:hover,
+#navbar .nav-container.menu-open:focus-within {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#navbar .nav-logo,
+#navbar .nav-container:hover .nav-logo,
+#navbar .nav-container:focus-within .nav-logo {
+  margin-right: -6px !important;
+  border-right: 0 !important;
+  border-radius: 999px 0 0 999px !important;
+  background: rgba(31, 21, 12, .68) !important;
+  border-color: rgba(225, 220, 201, .34) !important;
+  box-shadow: 0 6px 18px rgba(20, 13, 7, .14), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+#navbar #navLinks:not(.open),
+#navbar .nav-container:hover #navLinks:not(.open),
+#navbar .nav-container:focus-within #navLinks:not(.open) {
+  border-left: 0 !important;
+  border-radius: 0 999px 999px 0 !important;
+  background: rgba(31, 21, 12, .68) !important;
+  border-color: rgba(225, 220, 201, .34) !important;
+  box-shadow: 0 6px 18px rgba(20, 13, 7, .14), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+#navbar .nav-actions,
+#navbar .nav-container:hover .nav-actions,
+#navbar .nav-container:focus-within .nav-actions {
+  margin-left: 8px !important;
+  gap: 8px !important;
+}
+
+#navbar .btn-search-nav,
+#navbar .btn-avatar,
+#navbar .btn-hamburger,
+#navbar .btn-search-nav:hover,
+#navbar .btn-avatar:hover,
+#navbar .btn-hamburger:hover,
+#navbar .nav-container:hover .btn-search-nav,
+#navbar .nav-container:hover .btn-avatar,
+#navbar .nav-container:hover .btn-hamburger,
+#navbar .nav-container:focus-within .btn-search-nav,
+#navbar .nav-container:focus-within .btn-avatar,
+#navbar .nav-container:focus-within .btn-hamburger {
+  background: rgba(31, 21, 12, .7) !important;
+  border-color: rgba(225, 220, 201, .38) !important;
+  box-shadow: 0 5px 14px rgba(20, 13, 7, .14), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+#navbar .btn-search-nav:hover,
+#navbar .btn-avatar:hover,
+#navbar .btn-hamburger:hover,
+#navbar .nav-container:hover .btn-search-nav:hover,
+#navbar .nav-container:hover .btn-avatar:hover,
+#navbar .nav-container:hover .btn-hamburger:hover,
+#navbar .nav-container:focus-within .btn-search-nav:hover,
+#navbar .nav-container:focus-within .btn-avatar:hover,
+#navbar .nav-container:focus-within .btn-hamburger:hover {
+  background: rgba(31, 21, 12, .8) !important;
+  border-color: rgba(225, 220, 201, .48) !important;
+}
+
+#navbar .btn-scan-nav,
+#navbar .nav-container:hover .btn-scan-nav,
+#navbar .nav-container:focus-within .btn-scan-nav {
+  background: rgba(182, 92, 58, .88) !important;
+  border-color: rgba(255, 250, 240, .42) !important;
+  box-shadow: 0 5px 14px rgba(20, 13, 7, .16), inset 0 1px 0 rgba(255, 250, 240, .15) !important;
+}
+
+@media (max-width: 760px) {
+  #navbar .nav-logo,
+  #navbar .nav-container:hover .nav-logo,
+  #navbar .nav-container:focus-within .nav-logo { margin-right: 0 !important; border-radius: 999px !important; }
+
+  #navbar .nav-actions,
+  #navbar .nav-container:hover .nav-actions,
+  #navbar .nav-container:focus-within .nav-actions { margin-left: 0 !important; gap: 5px !important; }
+}
+
 /* Keep action pills visually stable when the navbar or a pill is hovered. */
 #navbar .btn-scan-nav,
 #navbar .btn-scan-nav:hover,
@@ -7429,5 +7519,101 @@ a:focus-visible {
     max-width: 32px !important;
     height: 32px !important;
     min-height: 32px !important;
+  }
+}
+
+/* Final navbar group separation: one joined brand/menu capsule and distinct action pills. */
+#navbar .nav-container,
+#navbar .nav-container:hover,
+#navbar .nav-container:focus-within,
+#navbar .nav-container.menu-open,
+#navbar .nav-container.menu-open:hover,
+#navbar .nav-container.menu-open:focus-within {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#navbar .nav-logo,
+#navbar .nav-container:hover .nav-logo,
+#navbar .nav-container:focus-within .nav-logo {
+  margin-right: -6px !important;
+  border-right: 0 !important;
+  border-radius: 999px 0 0 999px !important;
+  background: rgba(31, 21, 12, .72) !important;
+  border-color: rgba(225, 220, 201, .38) !important;
+  box-shadow: 0 6px 18px rgba(20, 13, 7, .14), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+#navbar #navLinks:not(.open),
+#navbar .nav-container:hover #navLinks:not(.open),
+#navbar .nav-container:focus-within #navLinks:not(.open) {
+  border-left: 0 !important;
+  border-radius: 0 999px 999px 0 !important;
+  background: rgba(31, 21, 12, .72) !important;
+  border-color: rgba(225, 220, 201, .38) !important;
+  box-shadow: 0 6px 18px rgba(20, 13, 7, .14), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+#navbar .nav-actions,
+#navbar .nav-container:hover .nav-actions,
+#navbar .nav-container:focus-within .nav-actions {
+  margin-left: 10px !important;
+  gap: 8px !important;
+}
+
+#navbar .btn-search-nav,
+#navbar .btn-avatar,
+#navbar .btn-hamburger,
+#navbar .btn-search-nav:hover,
+#navbar .btn-avatar:hover,
+#navbar .btn-hamburger:hover,
+#navbar .nav-container:hover .btn-search-nav,
+#navbar .nav-container:hover .btn-avatar,
+#navbar .nav-container:hover .btn-hamburger,
+#navbar .nav-container:focus-within .btn-search-nav,
+#navbar .nav-container:focus-within .btn-avatar,
+#navbar .nav-container:focus-within .btn-hamburger {
+  background: rgba(31, 21, 12, .74) !important;
+  border-color: rgba(225, 220, 201, .42) !important;
+  box-shadow: 0 5px 14px rgba(20, 13, 7, .14), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+#navbar .btn-search-nav:hover,
+#navbar .btn-avatar:hover,
+#navbar .btn-hamburger:hover,
+#navbar .nav-container:hover .btn-search-nav:hover,
+#navbar .nav-container:hover .btn-avatar:hover,
+#navbar .nav-container:hover .btn-hamburger:hover,
+#navbar .nav-container:focus-within .btn-search-nav:hover,
+#navbar .nav-container:focus-within .btn-avatar:hover,
+#navbar .nav-container:focus-within .btn-hamburger:hover {
+  background: rgba(31, 21, 12, .82) !important;
+  border-color: rgba(225, 220, 201, .52) !important;
+}
+
+#navbar .btn-scan-nav,
+#navbar .nav-container:hover .btn-scan-nav,
+#navbar .nav-container:focus-within .btn-scan-nav {
+  background: rgba(182, 92, 58, .9) !important;
+  border-color: rgba(255, 250, 240, .46) !important;
+  box-shadow: 0 5px 14px rgba(20, 13, 7, .16), inset 0 1px 0 rgba(255, 250, 240, .16) !important;
+}
+
+@media (max-width: 760px) {
+  #navbar .nav-logo,
+  #navbar .nav-container:hover .nav-logo,
+  #navbar .nav-container:focus-within .nav-logo {
+    margin-right: 0 !important;
+    border-radius: 999px !important;
+  }
+
+  #navbar .nav-actions,
+  #navbar .nav-container:hover .nav-actions,
+  #navbar .nav-container:focus-within .nav-actions {
+    margin-left: 0 !important;
+    gap: 5px !important;
   }
 }
