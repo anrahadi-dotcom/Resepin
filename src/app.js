@@ -190,7 +190,6 @@ createApp({
       this.menuOpen = !this.menuOpen;
       this.navSearchOpen = false;
       window.toggleMenu(this.menuOpen);
-      if (this.menuOpen) this.$nextTick(() => document.querySelector('#navLinks .nav-link')?.focus());
     },
     toggleNavSearch() {
       this.navSearchOpen = !this.navSearchOpen;
