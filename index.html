@@ -845,12 +845,14 @@
 
   <div class="page [display:none] [min-height:100vh]" id="page-tersimpan" role="main" tabindex="-1">
     <div class="resep-page [padding-top:84px] [min-height:100vh] [padding-bottom:76px]">
-      <header class="resep-header [text-align:left] [padding:22px_0_12px] [max-width:none] [margin:0]">
-        <button class="back-btn [display:inline-flex] [align-items:center] [gap:6px] [padding:8px_14px] [background:var(--bg-card)] [border:1px_solid_var(--border)] [border-radius:var(--radius-sm)] [color:var(--text-secondary)] [cursor:pointer] [font-size:0.875rem] [font-family:var(--font-body)] [transition:var(--transition)] [margin-bottom:16px] hover:[border-color:var(--primary)] hover:[color:var(--primary)]" @click="go('home')">← Kembali</button>
-        <h1><svg class="ui-icon [display:inline-block] [flex:0_0_auto] [fill:none] [stroke:currentColor] [stroke-width:1.75] [stroke-linecap:round] [stroke-linejoin:round] [vertical-align:middle]" aria-hidden="true"><use href="#ui-icon-book"/></svg> Resep Tersimpan</h1>
-        <p>Kumpulan resep yang kamu simpan di browser ini.</p>
-      </header>
-      <div class="container [margin:0_auto]"><div class="recipes-grid [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:20px] [padding:8px_0_20px] [align-items:stretch]" id="savedRecipesGrid"></div></div>
+      <div class="container [margin:0_auto]">
+        <header class="resep-header [text-align:left] [padding:22px_0_12px] [max-width:none] [margin:0]">
+          <button class="back-btn [display:inline-flex] [align-items:center] [gap:6px] [padding:8px_14px] [background:var(--bg-card)] [border:1px_solid_var(--border)] [border-radius:var(--radius-sm)] [color:var(--text-secondary)] [cursor:pointer] [font-size:0.875rem] [font-family:var(--font-body)] [transition:var(--transition)] [margin-bottom:16px] hover:[border-color:var(--primary)] hover:[color:var(--primary)]" @click="go('home')">← Kembali</button>
+          <h1><svg class="ui-icon [display:inline-block] [flex:0_0_auto] [fill:none] [stroke:currentColor] [stroke-width:1.75] [stroke-linecap:round] [stroke-linejoin:round] [vertical-align:middle]" aria-hidden="true"><use href="#ui-icon-book"/></svg> Resep Tersimpan</h1>
+          <p>Kumpulan resep yang kamu simpan di browser ini.</p>
+        </header>
+        <div class="recipes-grid [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:20px] [padding:8px_0_20px] [align-items:stretch]" id="savedRecipesGrid"></div>
+      </div>
     </div>
   </div>
 

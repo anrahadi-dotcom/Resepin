@@ -6046,3 +6046,87 @@ html { scroll-behavior: smooth; scroll-padding-top: 82px; }
     flex-wrap: wrap;
   }
 }
+
+/* ============================================================
+   GLOBAL PRODUCTION-READY POLISH: BUTTONS, CARDS, INPUTS & CONTAINERS
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto !important;
+  padding-inline: 24px;
+}
+.resep-page,
+.scan-page,
+.jelajahi-page {
+  padding-top: 100px !important;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px !important;
+  border: 1px solid rgba(31, 21, 12, 0.14) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 254, 250, 0.88) !important;
+  color: #412d15 !important;
+  font: 600 0.84rem/1 var(--font-body) !important;
+  box-shadow: 0 2px 8px rgba(31, 21, 12, 0.04);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+.back-btn:hover {
+  background: #fffefa !important;
+  border-color: rgba(65, 45, 21, 0.36) !important;
+  color: #1f150c !important;
+  transform: translateY(-1px);
+}
+.btn-primary {
+  min-height: 44px;
+  padding-inline: 22px;
+  border-radius: 12px !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 18px rgba(65, 45, 21, 0.2) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(65, 45, 21, 0.28) !important;
+}
+.filter-chip {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 999px !important;
+  font-weight: 600;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+.filter-chip:hover {
+  transform: translateY(-1px);
+}
+.recipe-card,
+.ingredients-panel,
+.camera-section,
+.modal-content {
+  border-color: rgba(31, 21, 12, 0.11) !important;
+  box-shadow: 0 8px 24px rgba(31, 21, 12, 0.06) !important;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #8e452f;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .container {
+    padding-inline: 16px;
+  }
+  .resep-page,
+  .scan-page,
+  .jelajahi-page {
+    padding-top: 88px !important;
+  }
+}
