@@ -7898,6 +7898,49 @@ body {
     touch-action: manipulation !important;
   }
 
+  #navbar .nav-logo {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  #navbar .nav-actions,
+  #navbar .nav-container:hover .nav-actions,
+  #navbar .nav-container:focus-within .nav-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-content: flex-end !important;
+    gap: 3px !important;
+  }
+
+  #navbar .nav-search-wrap,
+  #navbar .nav-search-wrap.is-open {
+    display: flex !important;
+    position: relative !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    overflow: visible !important;
+  }
+
+  #navbar .nav-search-toggle,
+  #navbar .btn-scan-nav,
+  #navbar .btn-avatar,
+  #navbar .btn-hamburger {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+  }
+
   #navbar #navLinks,
   #navbar .nav-container:hover #navLinks,
   #navbar .nav-container:focus-within #navLinks {
