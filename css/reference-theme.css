@@ -1583,94 +1583,6 @@ body { @apply [background:var(--bg)]; }
   }
 }
 
-/* Keep the ingredient search compact and centered on narrow screens. */
-@media (max-width: 760px) {
-  #navbar .nav-container.menu-open,
-  #navbar .nav-container.menu-open:hover,
-  #navbar .nav-container.menu-open:focus-within {
-    z-index: 40 !important;
-  }
-
-  #navbar #navLinks,
-  #navbar .nav-container:hover #navLinks,
-  #navbar .nav-container:focus-within #navLinks {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    max-height: min(70dvh, 560px) !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain !important;
-  }
-
-  #navbar #navLinks.open,
-  #navbar .nav-container.menu-open #navLinks.open {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: translateY(0) !important;
-  }
-
-  #navbar #navLinks .nav-link {
-    box-sizing: border-box !important;
-    flex: 0 0 auto !important;
-    min-width: 0 !important;
-  }
-
-  #navbar .nav-search-wrap.is-open .nav-ingredient-search,
-  #navbar .nav-container:hover .nav-search-wrap.is-open .nav-ingredient-search,
-  #navbar .nav-container:focus-within .nav-search-wrap.is-open .nav-ingredient-search {
-    position: fixed !important;
-    top: calc(env(safe-area-inset-top, 0px) + 62px) !important;
-    left: 50% !important;
-    right: auto !important;
-    width: min(400px, calc(100vw - 40px)) !important;
-    min-width: 0 !important;
-    max-width: calc(100vw - 40px) !important;
-    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 78px) !important;
-    margin: 0 !important;
-    padding: 14px !important;
-    box-sizing: border-box !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 12px !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain !important;
-    transform: translateX(-50%) !important;
-  }
-
-  #navbar .nav-search-layout {
-    display: grid !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 12px !important;
-  }
-
-  #navbar .nav-search-controls,
-  #navbar .nav-search-field,
-  #navbar .nav-search-preview,
-  #navbar .nav-search-preview-empty {
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
-
-  #navbar .nav-search-heading strong { font-size: 1.35rem !important; }
-  #navbar .nav-search-preview,
-  #navbar .nav-search-preview-empty { min-height: 132px !important; }
-  #navbar .nav-search-note { overflow-wrap: anywhere !important; }
-  #navbar .nav-search-submit {
-    flex: 0 0 42px !important;
-    width: 42px !important;
-    min-width: 42px !important;
-    padding: 0 !important;
-  }
-  #navbar .nav-search-submit span { display: none !important; }
-}
-
 /* Supaste-inspired top navigation: full-width dark rail, plain links, and a falling search window. */
 .navbar,
 .navbar.scrolled,
@@ -7952,5 +7864,124 @@ body {
   #page-chef #chatInput {
     min-width: 0 !important;
     flex: 1 1 auto !important;
+  }
+}
+
+/* Final mobile navbar rules: menu state is explicit; search stays viewport-bounded. */
+@media (max-width: 760px) {
+  #navbar .nav-container,
+  #navbar .nav-container:hover,
+  #navbar .nav-container:focus-within,
+  #navbar .nav-container.menu-open,
+  #navbar .nav-container.menu-open:hover,
+  #navbar .nav-container.menu-open:focus-within {
+    position: relative !important;
+    z-index: 1300 !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  #navbar .btn-hamburger {
+    display: inline-flex !important;
+    position: relative !important;
+    z-index: 2 !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+
+  #navbar #navLinks,
+  #navbar .nav-container:hover #navLinks,
+  #navbar .nav-container:focus-within #navLinks {
+    position: fixed !important;
+    top: calc(env(safe-area-inset-top, 0px) + 62px) !important;
+    right: 12px !important;
+    left: 12px !important;
+    z-index: 1301 !important;
+    display: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 78px) !important;
+    height: auto !important;
+    margin: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(-6px) !important;
+  }
+
+  #navbar #navLinks.open,
+  #navbar .nav-container.menu-open #navLinks,
+  #navbar .nav-container.menu-open #navLinks.open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  #navbar .nav-search-wrap:not(.is-open) .nav-ingredient-search,
+  #navbar .nav-ingredient-search[aria-hidden="true"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #navbar .nav-search-wrap.is-open .nav-ingredient-search,
+  #navbar .nav-container:hover .nav-search-wrap.is-open .nav-ingredient-search,
+  #navbar .nav-container:focus-within .nav-search-wrap.is-open .nav-ingredient-search {
+    position: fixed !important;
+    top: calc(env(safe-area-inset-top, 0px) + 62px) !important;
+    right: auto !important;
+    left: 50% !important;
+    z-index: 1302 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    width: min(360px, calc(100vw - 32px)) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 32px) !important;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 78px) !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateX(-50%) !important;
+  }
+
+  #navbar .nav-search-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #navbar .nav-search-controls,
+  #navbar .nav-search-field,
+  #navbar .nav-search-preview,
+  #navbar .nav-search-preview-empty {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
   }
 }
