@@ -7877,6 +7877,15 @@ body {
   #navbar .nav-container.menu-open:focus-within {
     position: relative !important;
     z-index: 1300 !important;
+    box-sizing: border-box !important;
+    width: min(760px, calc(100vw - 24px)) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 24px) !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 10px 0 14px !important;
+    gap: 6px !important;
+    justify-content: space-between !important;
     overflow: visible !important;
     transform: none !important;
     filter: none !important;
@@ -7905,12 +7914,16 @@ body {
 
   #navbar .nav-actions,
   #navbar .nav-container:hover .nav-actions,
-  #navbar .nav-container:focus-within .nav-actions {
+  #navbar .nav-container:focus-within .nav-actions,
+  #navbar .nav-container.menu-open .nav-actions,
+  #navbar .nav-container.menu-open:hover .nav-actions,
+  #navbar .nav-container.menu-open:focus-within .nav-actions {
     display: flex !important;
     flex: 0 0 auto !important;
     width: auto !important;
     min-width: 0 !important;
     max-width: 100% !important;
+    height: 34px !important;
     margin: 0 !important;
     padding: 0 !important;
     justify-content: flex-end !important;
@@ -7932,7 +7945,27 @@ body {
   #navbar .nav-search-toggle,
   #navbar .btn-scan-nav,
   #navbar .btn-avatar,
-  #navbar .btn-hamburger {
+  #navbar .btn-hamburger,
+  #navbar .nav-container:hover .nav-search-toggle,
+  #navbar .nav-container:focus-within .nav-search-toggle,
+  #navbar .nav-container.menu-open .nav-search-toggle,
+  #navbar .nav-container.menu-open:hover .nav-search-toggle,
+  #navbar .nav-container.menu-open:focus-within .nav-search-toggle,
+  #navbar .nav-container:hover .btn-scan-nav,
+  #navbar .nav-container:focus-within .btn-scan-nav,
+  #navbar .nav-container.menu-open .btn-scan-nav,
+  #navbar .nav-container.menu-open:hover .btn-scan-nav,
+  #navbar .nav-container.menu-open:focus-within .btn-scan-nav,
+  #navbar .nav-container:hover .btn-avatar,
+  #navbar .nav-container:focus-within .btn-avatar,
+  #navbar .nav-container.menu-open .btn-avatar,
+  #navbar .nav-container.menu-open:hover .btn-avatar,
+  #navbar .nav-container.menu-open:focus-within .btn-avatar,
+  #navbar .nav-container:hover .btn-hamburger,
+  #navbar .nav-container:focus-within .btn-hamburger,
+  #navbar .nav-container.menu-open .btn-hamburger,
+  #navbar .nav-container.menu-open:hover .btn-hamburger,
+  #navbar .nav-container.menu-open:focus-within .btn-hamburger {
     flex: 0 0 34px !important;
     width: 34px !important;
     min-width: 34px !important;
