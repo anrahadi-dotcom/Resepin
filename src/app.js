@@ -174,6 +174,7 @@ createApp({
       this.floatingChefChatOpen = false;
       this.menuOpen = false;
       this.navSearchOpen = false;
+      window.toggleMenu(false);
       if (page === 'home') {
         this.heroIngredientText = '';
         this.heroSelectedIngredients = [];
@@ -193,6 +194,10 @@ createApp({
     },
     toggleNavSearch() {
       this.navSearchOpen = !this.navSearchOpen;
+      if (this.navSearchOpen && this.menuOpen) {
+        this.menuOpen = false;
+        window.toggleMenu(false);
+      }
       if (this.navSearchOpen) this.$nextTick(() => document.getElementById('heroIngredientSearch')?.focus());
     },
     closeMenuOnOutside(event) {
